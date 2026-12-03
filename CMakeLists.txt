@@ -50,10 +50,5 @@ add_library(codal-rp2040 ${TOP_LEVEL_SOURCE} ${TOP_LEVEL_SOURCE0} ${TOP_LEVEL_SO
 
 target_link_libraries(codal-rp2040 codal-core ${TARGET_DEPS})
 
-# Keep the pico-sdk isr_* names for IRQ handlers. Our handlers (isr_timer_0, ...) are otherwise renamed to their CMSIS
-# names (TIMER_IRQ_0_Handler, ...) while the pico-sdk 2.0.0 crt0 vector table keeps referencing isr_irqN, leaving all
-# IRQs on the default handler. Must be a compile definition, it is evaluated when the pico config header is included.
-target_compile_definitions(codal-rp2040 PUBLIC PICO_CMSIS_RENAME_EXCEPTIONS=0)
-
 # expose it to parent cmake.
 target_include_directories(codal-rp2040 PUBLIC ${TOP_LEVEL_INCLUDE_DIRS})
