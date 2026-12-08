@@ -225,6 +225,7 @@ UsbEndpointIn::UsbEndpointIn(uint8_t idx, uint8_t type, uint8_t size)
     usb_assert(type <= USB_EP_TYPE_INTERRUPT);
     ep = idx;
     flags = 0;
+    userdata = 0; // data toggle: start with DATA0 (if left uninitialized, the first packet can be dropped)
 
     if (type == USB_EP_TYPE_INTERRUPT)
         flags = USB_EP_FLAG_NO_AUTO_ZLP;
@@ -245,6 +246,7 @@ UsbEndpointOut::UsbEndpointOut(uint8_t idx, uint8_t type, uint8_t size)
     usb_assert(size == 64);
     usb_assert(type <= USB_EP_TYPE_INTERRUPT);
     ep = idx;
+    userdata = 0; // data toggle: start with DATA0 (if left uninitialized, the first packet can be dropped)
 
     if (ep != 0)
     {
