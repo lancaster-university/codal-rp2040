@@ -68,7 +68,7 @@ public:
    * The CPU will wait until the transmission is complete.
    *
    * @param data The data to write.
-   * @return Response from the SPI slave or DEVICE_SPI_ERROR if the the write request failed.
+   * @return Response from the SPI slave or DEVICE_SPI_ERROR if the write request failed.
    */
   virtual int write(int data);
 

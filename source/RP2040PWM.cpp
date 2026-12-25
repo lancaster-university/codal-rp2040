@@ -60,7 +60,7 @@ void RP2040PWM::dmaCB(int ch)
 {
     dump();
 
-    // dmaCh[ch] finished - refill it's buffer
+    // dmaCh[ch] finished - refill its buffer
     ManagedBuffer output = upstream.pull();
     bool isMute = true;
     if (output.length())
