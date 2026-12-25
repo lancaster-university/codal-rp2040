@@ -104,7 +104,7 @@ extern "C" void target_start()
 /**
  *  Thread Context for an ARM Cortex core.
  *
- * This is probably overkill, but the ARMCC compiler uses a lot register optimisation
+ * This is probably overkill, but the ARMCC compiler uses a lot of register optimisation
  * in its calling conventions, so better safe than sorry!
  */
 struct PROCESSOR_TCB
@@ -150,10 +150,10 @@ void tcb_configure_lr(void *tcb, PROCESSOR_WORD_TYPE function)
 }
 
 /**
- * Configures the link register of the given tcb to have the value function.
+ * Configures the stack pointer of the given tcb to have the value sp.
  *
  * @param tcb The tcb to modify
- * @param function the function the link register should point to.
+ * @param sp the value the stack pointer should be set to.
  */
 void tcb_configure_sp(void *tcb, PROCESSOR_WORD_TYPE sp)
 {
